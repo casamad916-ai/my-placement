@@ -1,0 +1,50 @@
+<nav class="navbar">
+<a href="#" class="nav-logo">
+  <svg width="32" height="32" viewBox="0 0 36 36">
+    <rect width="36" height="36" rx="8" fill="none" stroke="#1D9E75" stroke-width="2"/>
+    <text x="18" y="26" text-anchor="middle" font-family="sans-serif"
+          font-size="22" font-weight="700" fill="#1D9E75">P</text>
+  </svg>
+  <span>
+    <span>Placement</span>
+  </span>
+</a>
+
+  <!-- Nav links — hidden on mobile -->
+  <div class="nav-center" [class.open]="menuOpen">
+
+    @if(module==""){
+       <!-- normal module -->
+    <a routerLink="/body" (click)="menuOpen=false" )>Home</a>
+    <a routerLink="" (click)="menuOpen=false">Contact</a>
+    }@else if (module=="student") {
+         <!-- student module -->
+    <a routerLink="" (click)="menuOpen=false" routerLink="/profile" >Profile</a>
+    <a href="#" (click)="menuOpen=false">Jobs</a>
+    <a href="#" (click)="menuOpen=false" >Notification</a>
+   
+    }@else if(module=="company"){
+         <!-- company module -->
+   
+    <a routerLink="" (click)="menuOpen=false">application</a>
+    }
+   
+   
+    
+    
+  </div>
+
+  <!-- Right side — auth buttons always visible, hamburger on mobile -->
+  <div class="nav-right">
+    <ng-container >
+      <button class="btn-text" (click)="login()">Sign in</button>
+      <button class="btn-outline" (click)="signup()">Register</button>
+    </ng-container>
+    <button class="btn-solid" >Logout</button>
+    <button class="btn-hamburger" (click)="menuOpen = !menuOpen" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>

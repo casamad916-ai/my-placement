@@ -1,0 +1,98 @@
+<div class="card" >
+  <div class="header">
+    <div class="badge">Student Portal</div>
+    <h1>Welcome Guys</h1>
+    <p class="subtitle">Register with your student credentials</p>
+  </div>
+
+  <div class="field">
+    <label>Student ID</label>
+    <input
+      type="text"
+      [(ngModel)]="studentId"
+      placeholder="STU2024001">
+
+    <small class="error" *ngIf="idError">
+      Student ID must be 4–15 alphanumeric characters
+    </small>
+  </div>
+
+  <div class="field">
+    <label>Email Address</label>
+    <input
+      type="email"
+      [(ngModel)]="email"
+      placeholder="student@college.edu">
+
+    <small class="error" *ngIf="emailError">
+      Enter a valid email address
+    </small>
+  </div>
+
+  <div class="field">
+    <label>Password</label>
+
+    <div class="password-wrapper">
+      <input
+        [type]="pwdVisible ? 'text' : 'password'"
+        [(ngModel)]="password"
+        (input)="updatePasswordStrength()"
+        placeholder="Minimum 6 characters">
+
+      <button
+        type="button"
+        class="toggle-btn"
+        (click)="togglePassword()">
+
+        {{ pwdVisible ? 'Hide' : 'Show' }}
+      </button>
+    </div>
+
+    <small class="error" *ngIf="pwdError">
+      Password must be at least 6 characters
+    </small>
+
+    <div class="strength" *ngIf="showStrength">
+      <div class="track">
+        <div
+          class="fill"
+          [style.width]="strengthWidth"
+          [style.background]="strengthColor">
+        </div>
+      </div>
+
+      <span [style.color]="strengthColor">
+        {{ strengthText }}
+      </span>
+    </div>
+  </div>
+
+
+
+  <button
+    class="login-btn"
+    [disabled]="loading"
+    (click)="login()">
+
+    {{ loading ? 'Signing In...' : 'Sign In' }}
+  </button>
+
+  <div
+    *ngIf="message"
+    class="message"
+    [class.success]="isSuccess">
+
+    {{ message }}
+  </div>
+
+  <div class="divider">
+    <span>new here?</span>
+  </div>
+
+  <p class="footer">
+   do you have a acount?
+    <a routerLink="/login">login now</a>
+  </p>
+</div>
+
+

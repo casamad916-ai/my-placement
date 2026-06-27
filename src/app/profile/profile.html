@@ -1,0 +1,399 @@
+<div class="form-wrapper">
+
+  <!-- Step indicator -->
+  <div class="stepper-header">
+    <p class="stepper-label">Complete your profile</p>
+    <div class="step-row">
+      <div
+        *ngFor="let step of steps; let i = index"
+        class="step-group">
+        <button
+          class="step-circle"
+          [class.active]="currentPage === i"
+          [class.done]="currentPage > i"
+          (click)="goToPage(i)"
+          [attr.aria-label]="'Go to step ' + (i + 1)">
+          <span *ngIf="currentPage <= i">{{ i + 1 }}</span>
+          <svg *ngIf="currentPage > i" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="step-line" *ngIf="i < steps.length - 1"></div>
+      </div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="progressPercent"></div>
+    </div>
+  </div>
+
+  <!-- Page 1: Personal Information -->
+  <div class="page" [class.active]="currentPage === 0">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="section-title">Personal information</p>
+          <p class="section-sub">Your basic contact details</p>
+        </div>
+      </div>
+
+      <div class="avatar-row">
+        <div class="avatar-circle" [style.backgroundImage]="avatarImage ? 'url(' + avatarImage + ')' : 'none'">
+          <span *ngIf="!avatarImage">{{ avatarInitials }}</span>
+        </div>
+        <div class="avatar-info">
+          <p>Profile photo helps recruiters recognise you</p>
+          <button class="add-btn" type="button" (click)="photoInput.click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload photo
+          </button>
+          <input #photoInput type="file" accept="image/*" hidden (change)="handlePhoto($event)">
+        </div>
+      </div>
+
+      <div class="field-grid g2">
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" type="text" placeholder="John"
+            [(ngModel)]="form.firstName" (ngModelChange)="updateAvatar()">
+        </div>
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" type="text" placeholder="Doe"
+            [(ngModel)]="form.lastName" (ngModelChange)="updateAvatar()">
+        </div>
+      </div>
+
+      <div class="field-grid g2">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="john@example.com" [(ngModel)]="form.email">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="+91 98765 43210" [(ngModel)]="form.phone">
+        </div>
+      </div>
+
+      <div class="field-grid g2">
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" type="text" placeholder="Mumbai" [(ngModel)]="form.city">
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" [(ngModel)]="form.country">
+            <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span></span>
+      <button class="btn-primary" type="button" (click)="nextPage()">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Page 2: Professional Background + Education -->
+  <div class="page" [class.active]="currentPage === 1">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          </svg>
+        </div>
+        <div>
+          <p class="section-title">Professional background</p>
+          <p class="section-sub">Your current role and experience</p>
+        </div>
+      </div>
+
+      <div class="field-grid g2">
+        <div class="field">
+          <label for="jobTitle">Current job title</label>
+          <input id="jobTitle" type="text" placeholder="Senior Software Engineer" [(ngModel)]="form.jobTitle">
+        </div>
+        <div class="field">
+          <label for="employer">Current employer</label>
+          <input id="employer" type="text" placeholder="Infosys Ltd." [(ngModel)]="form.employer">
+        </div>
+      </div>
+
+      <div class="field-grid g2">
+        <div class="field">
+          <label for="industry">Industry</label>
+          <select id="industry" [(ngModel)]="form.industry">
+            <option *ngFor="let ind of industries" [value]="ind">{{ ind }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="experience">Total experience</label>
+          <select id="experience" [(ngModel)]="form.experience">
+            <option *ngFor="let exp of experienceOptions" [value]="exp">{{ exp }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="summary">Professional summary</label>
+        <textarea id="summary" rows="3"
+          placeholder="Write 2–3 sentences about your expertise and what you're looking for next."
+          [(ngModel)]="form.summary"
+          (ngModelChange)="onSummaryChange()"
+          [maxlength]="400">
+        </textarea>
+        <span class="char-count">{{ form.summary.length }} / 400</span>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="card">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <p class="section-title">Education</p>
+          <p class="section-sub">Add one or more qualifications</p>
+        </div>
+      </div>
+
+      <div class="edu-entry" *ngFor="let edu of form.educations; let i = index">
+        <button class="entry-remove" type="button" (click)="removeEducation(i)" aria-label="Remove education">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>
+        <div class="field-grid g2">
+          <div class="field">
+            <label>Degree / qualification</label>
+            <select [(ngModel)]="edu.degree">
+              <option *ngFor="let d of degreeOptions" [value]="d">{{ d }}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Field of study</label>
+            <input type="text" placeholder="Computer Science" [(ngModel)]="edu.fieldOfStudy">
+          </div>
+        </div>
+        <div class="field-grid g2">
+          <div class="field">
+            <label>University / institution</label>
+            <input type="text" placeholder="Anna University" [(ngModel)]="edu.university">
+          </div>
+          <div class="field">
+            <label>College / school name</label>
+            <input type="text" placeholder="CEG Campus" [(ngModel)]="edu.college">
+          </div>
+        </div>
+        <div class="field-grid g2">
+          <div class="field">
+            <label>Year of passing</label>
+            <input type="number" placeholder="2022" min="1980" max="2030" [(ngModel)]="edu.yearOfPassing">
+          </div>
+          <div class="field">
+            <label>CGPA / percentage</label>
+            <input type="text" placeholder="8.5 / 10 or 85%" [(ngModel)]="edu.cgpa">
+          </div>
+        </div>
+      </div>
+
+      <button class="add-btn" type="button" (click)="addEducation()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add education
+      </button>
+    </div>
+
+    <div class="page-footer">
+      <button class="btn-back" type="button" (click)="prevPage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Back
+      </button>
+      <button class="btn-primary" type="button" (click)="nextPage()">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Page 3: Skills + Languages -->
+  <div class="page" [class.active]="currentPage === 2">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div>
+          <p class="section-title">Skills</p>
+          <p class="section-sub">Add skills relevant to your field</p>
+        </div>
+      </div>
+
+      <div class="skill-input-row">
+        <input type="text" placeholder="e.g. React, Python, Figma…"
+          [(ngModel)]="skillInput"
+          (keydown.enter)="addSkill()">
+        <button type="button" (click)="addSkill()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add
+        </button>
+      </div>
+
+      <div class="skill-tags">
+        <span class="skill-tag" *ngFor="let skill of form.skills; let i = index">
+          {{ skill }}
+          <button type="button" (click)="removeSkill(i)" [attr.aria-label]="'Remove ' + skill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </span>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="card">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="section-title">Languages</p>
+          <p class="section-sub">Languages you work in professionally</p>
+        </div>
+      </div>
+
+      <div class="lang-entry" *ngFor="let lang of form.languages; let i = index">
+        <button class="entry-remove" type="button" (click)="removeLanguage(i)" aria-label="Remove language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>
+        <div class="field-grid g2">
+          <div class="field">
+            <label>Language</label>
+            <select [(ngModel)]="lang.language">
+              <option *ngFor="let l of languages" [value]="l">{{ l }}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Proficiency</label>
+            <select [(ngModel)]="lang.proficiency">
+              <option *ngFor="let p of proficiencyOptions" [value]="p">{{ p }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="add-btn" type="button" (click)="addLanguage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add language
+      </button>
+    </div>
+
+    <div class="page-footer">
+      <button class="btn-back" type="button" (click)="prevPage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Back
+      </button>
+      <button class="btn-primary" type="button" (click)="nextPage()">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Page 4: Job Preferences -->
+  <div class="page" [class.active]="currentPage === 3">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <div>
+          <p class="section-title">Job preferences</p>
+          <p class="section-sub">What you're looking for next</p>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 20px;">
+        <label>Work mode</label>
+        <div class="option-grid">
+          <div class="option-card"
+            *ngFor="let mode of workModes"
+            [class.selected]="form.workMode === mode.value"
+            (click)="form.workMode = mode.value">
+            <span class="option-icon" [innerHTML]="mode.icon"></span>
+            <span class="option-label">{{ mode.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Employment type</label>
+        <div class="option-grid">
+          <div class="option-card"
+            *ngFor="let type of employmentTypes"
+            [class.selected]="form.employmentType === type.value"
+            (click)="form.employmentType = type.value">
+            <span class="option-icon" [innerHTML]="type.icon"></span>
+            <span class="option-label">{{ type.label }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <button class="btn-back" type="button" (click)="prevPage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Back
+      </button>
+      <button class="btn-primary" type="button" (click)="submitForm()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Save profile
+      </button>
+    </div>
+  </div>
+
+</div>

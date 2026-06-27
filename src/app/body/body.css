@@ -1,0 +1,43 @@
+.bd_container{
+    
+    color: aliceblue;
+    /* max-width: 1440 px; */
+    width: 1028px;
+    padding-left: 32px;
+    margin: 0 auto;
+    height: auto;
+    padding-top:32px ;
+    
+}
+.bd_container h1{
+    margin-top: 5% ;
+    margin-left: 6%;
+}
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.static-text {
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+
+.changing-word {
+  color: #1D9E75;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.changing-word.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.subtitle {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: gray;
+}
